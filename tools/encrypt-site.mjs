@@ -1,16 +1,17 @@
 // Builds the password-protected GitHub Pages copy of My Agent HQ.
 //
-//   SITE_PASSWORD=… node tools/encrypt-site.mjs <unlocked-backup-dir> <output-dir>
+//   SITE_USERS=… node tools/encrypt-site.mjs <unlocked-backup-dir> <output-dir>
 //
-// <unlocked-backup-dir> holds claude-hq.html (the page as published to claude.ai: a body fragment),
-// roster.json (the floor snapshot) and, optionally, claude-hq-v1.0.2.html (the old Oblivion page).
-// Each page is wrapped into a full document and encrypted with AES-256-GCM; roster.json becomes
-// roster.json.enc. The key comes from SITE_PASSWORD through PBKDF2-SHA256 (600 000 rounds). Since v1.0.68 the salt
-// is fixed for a given password (SHA-256 of a label + the password, first 16 bytes), so a new build keeps everyone
-// signed in and an open page can fetch and decrypt the new roster.json.enc by itself (it refreshes after each sync);
-// changing the password still signs everyone out. Every file still gets its own random 12-byte IV. The sign-in page is
-// tools/gate.html: a 6-digit SITE_PASSWORD gets the keypad, anything else gets a password field.
-// The password is read from the environment only and is never printed or written to disk.
+// <unlocked-backup-dir> holds claude-hq.html (the page), roster.json (the snapshot) and, optionally,
+// claude-hq-v1.0.2.html (the old Oblivion page). Each page is wrapped into a full document and encrypted with
+// AES-256-GCM; roster.json becomes roster.json.enc.
+// Sign-in (since 30 Nov 2026): SITE_USERS holds one or more "username:password" pairs (one per line, or comma
+// separated; usernames are not case-sensitive, passwords are; each password at least 8 characters). One content key
+// encrypts everything; it is derived from all the pairs (PBKDF2-SHA256), so it stays the same between builds and
+// people stay signed in. For each user that key is wrapped with a key derived from "username + password"
+// (PBKDF2-SHA256, 600 000 rounds, salt fixed per pair). No usernames are stored in the page.
+// Fallback: without SITE_USERS, the old single SITE_PASSWORD (6-digit code or 8+ characters) still works.
+// Secrets are read from the environment only and are never printed or written to disk.
 import { createCipheriv, createHash, pbkdf2Sync, randomBytes } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -18,13 +19,30 @@ import { dirname, join } from 'node:path';
 const [src, out] = process.argv.slice(2);
 const pw = process.env.SITE_PASSWORD || '';
 if (!src || !out) { console.error('usage: node tools/encrypt-site.mjs <unlocked-backup-dir> <output-dir>'); process.exit(2); }
-const codeMode = /^\d{6}$/.test(pw);
-if (!codeMode && pw.length < 8) { console.error('SITE_PASSWORD must be a 6-digit code or at least 8 characters.'); process.exit(1); }
+const users = (process.env.SITE_USERS || '').split(/[\r\n,]+/).map(s => s.trim()).filter(Boolean).map(s => {
+  const i = s.indexOf(':'); return i > 0 ? [s.slice(0, i).trim().toLowerCase(), s.slice(i + 1)] : null; });
+if (users.some(u => !u || !u[0] || u[1].length < 8)) { console.error('SITE_USERS: every entry must be username:password, with a password of at least 8 characters.'); process.exit(1); }
+const userMode = users.length > 0;
+const codeMode = !userMode && /^\d{6}$/.test(pw);
+if (!userMode && !codeMode && pw.length < 8) { console.error('Set SITE_USERS (username:password), or SITE_PASSWORD (6-digit code or 8+ characters).'); process.exit(1); }
 for (const f of ['claude-hq.html', 'roster.json']) if (!existsSync(join(src, f))) { console.error(`The backup has no ${f}.`); process.exit(1); }
 
 const ITER = 600000;
-const salt = createHash('sha256').update('claude-hq site salt v1\u0000' + pw).digest().subarray(0, 16);
-const key = pbkdf2Sync(pw, salt, ITER, 32, 'sha256');
+const sha = s => createHash('sha256').update(s).digest();
+let salt, key, slots = null;
+if (userMode) {
+  // content key: stable while the user list is unchanged
+  const all = users.map(([u, p]) => u + '\n' + p).sort().join('\u0000');
+  key = pbkdf2Sync(all, sha('claude-hq content key v1'), ITER, 32, 'sha256');
+  salt = sha('claude-hq session id v1\u0000' + key.toString('base64')).subarray(0, 16);   // session id only, not secret-bearing
+  slots = users.map(([u, p]) => { const c = u + '\n' + p, s = sha('claude-hq site salt v1\u0000' + c).subarray(0, 16);
+    const kek = pbkdf2Sync(c, s, ITER, 32, 'sha256'), iv = randomBytes(12), ci = createCipheriv('aes-256-gcm', kek, iv);
+    return Buffer.concat([iv, ci.update(key), ci.final(), ci.getAuthTag()]).toString('base64'); })
+    .sort(() => Math.random() - .5);
+} else {
+  salt = sha('claude-hq site salt v1\u0000' + pw).subarray(0, 16);
+  key = pbkdf2Sync(pw, salt, ITER, 32, 'sha256');
+}
 const enc = buf => { const iv = randomBytes(12); const c = createCipheriv('aes-256-gcm', key, iv); const ct = Buffer.concat([c.update(buf), c.final()]); return Buffer.concat([iv, ct, c.getAuthTag()]); };
 
 const gate = readFileSync(new URL('./gate.html', import.meta.url), 'utf8');
@@ -44,7 +62,7 @@ for (const [from, to, fixedVer] of pages) {
   const fragment = readFileSync(join(src, from), 'utf8');
   const ver = fixedVer || (fragment.match(/<span class="ver">(v[\d.]+)<\/span>/) || [])[1] || '';
   if (!fixedVer) version = ver;
-  const payload = { s: salt.toString('base64'), i: ITER, d: enc(Buffer.from(wrap(fragment))).toString('base64'), m: codeMode ? 'code' : 'password', v: ver, t: built };
+  const payload = { s: salt.toString('base64'), i: ITER, d: enc(Buffer.from(wrap(fragment))).toString('base64'), m: userMode ? 'user' : codeMode ? 'code' : 'password', ...(slots ? { k: slots } : {}), v: ver, t: built };
   mkdirSync(dirname(join(out, to)), { recursive: true });
   writeFileSync(join(out, to), gate.replace('/*PAYLOAD*/', () => JSON.stringify(payload).replace(/</g, '\\u003c')));
   n++;
@@ -54,4 +72,4 @@ writeFileSync(join(out, 'roster.json.enc'), enc(readFileSync(join(src, 'roster.j
 // Pages extras: no Jekyll processing, no search indexing.
 writeFileSync(join(out, '.nojekyll'), '');
 writeFileSync(join(out, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
-console.log(`Encrypted ${n} page(s) (${version || 'no version'}) and the roster into ${out} · sign-in: ${codeMode ? 'keypad' : 'password'}`);
+console.log(`Encrypted ${n} page(s) (${version || 'no version'}) and the roster into ${out} · sign-in: ${userMode ? users.length + ' user(s)' : codeMode ? 'keypad' : 'password'}`);

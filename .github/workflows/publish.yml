@@ -2,11 +2,11 @@
 #
 # The repo holds only the encrypted backup (backup/*.age). This workflow:
 #   1. unlocks it with the SITE_BACKUP_KEY secret,
-#   2. encrypts the page and its data with the SITE_PASSWORD secret (tools/encrypt-site.mjs),
+#   2. encrypts the page and its data for the sign-ins in the SITE_USERS secret (tools/encrypt-site.mjs),
 #   3. publishes the result to GitHub Pages.
 # Both secrets live in Settings → Secrets and variables → Actions. Neither is ever printed.
 # Runs on every push of a new backup, and by hand from Actions → Publish site → Run workflow
-# (use that after changing the password).
+# (use that after changing a sign-in).
 # After a successful publish it adds the push to the "Latest publishes" table in README.md (newest 3).
 name: Publish site
 
@@ -38,11 +38,12 @@ jobs:
 
       - name: Check the secrets
         env:
+          SITE_USERS: ${{ secrets.SITE_USERS }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
           SITE_BACKUP_KEY: ${{ secrets.SITE_BACKUP_KEY }}
         run: |
           if [ -z "$SITE_BACKUP_KEY" ]; then echo "::error::SITE_BACKUP_KEY is not set. Add it in Settings > Secrets and variables > Actions."; exit 1; fi
-          if ! printf '%s' "$SITE_PASSWORD" | grep -Eq '^[0-9]{6}$' && [ ${#SITE_PASSWORD} -lt 8 ]; then echo "::error::SITE_PASSWORD is missing, or is not a 6-digit code or 8+ characters. Set it in Settings > Secrets and variables > Actions."; exit 1; fi
+          if [ -z "$SITE_USERS" ] && [ -z "$SITE_PASSWORD" ]; then echo "::error::SITE_USERS is not set (one username:password per line). Add it in Settings > Secrets and variables > Actions."; exit 1; fi
           echo "Secrets are set."
 
       - name: Install age
@@ -65,8 +66,9 @@ jobs:
         with:
           node-version: 22
 
-      - name: Encrypt the site with the password
+      - name: Encrypt the site for the sign-ins
         env:
+          SITE_USERS: ${{ secrets.SITE_USERS }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
         run: node tools/encrypt-site.mjs "$RUNNER_TEMP/site" _site && rm -rf "$RUNNER_TEMP/site"
 
