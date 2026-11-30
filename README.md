@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Mon 30 Nov 2026, 12:30:39 PM UAE<br><sub>Mon 30 Nov 2026, 8:30:39 AM UTC</sub> | Smaller 7-day token tag, tighter block cards | v1.3.23 | [`1a5ff00`](https://github.com/jerrin-v/my-agent-hq/commit/1a5ff006e51aeec29810947264f761c69de2ac4e) |
 | Mon 30 Nov 2026, 9:38:26 AM UAE<br><sub>Mon 30 Nov 2026, 5:38:26 AM UTC</sub> | Smaller block names and sub-lines, 3-column tablet layout | v1.3.19 | [`a49c266`](https://github.com/jerrin-v/my-agent-hq/commit/a49c266b34c69b5dd16aa9af66f7ec8cd6a765b1) |
 | Mon 30 Nov 2026, 9:21:43 AM UAE<br><sub>Mon 30 Nov 2026, 5:21:43 AM UTC</sub> | Barlow font everywhere, username + password sign-in | v1.3.13 | [`893b6a5`](https://github.com/jerrin-v/my-agent-hq/commit/893b6a59dc85823c528a95bb3ff1213cc45b351c) |
-| Sat 28 Nov 2026, 4:40:27 PM UAE<br><sub>Sat 28 Nov 2026, 12:40:27 PM UTC</sub> | Favicon in brand yellow | v1.3.12 | [`b02a312`](https://github.com/jerrin-v/my-agent-hq/commit/b02a312eb8059a8ccbe1076127d92103ee72e78f) |
 <!-- latest-publishes:end -->
 
 ## Full backup — works without claude.ai
