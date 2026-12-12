@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Sat 12 Dec 2026, 2:51:27 PM UAE<br><sub>Sat 12 Dec 2026, 10:51:27 AM UTC</sub> | Live system graphs, weekday equalizer, chats-used funnel, 12 px Block & Node rows | v1.3.54 | [`89feba8`](https://github.com/jerrin-v/my-agent-hq/commit/89feba8441dcc90bc4d9133d6ef20e589cb34770) |
 | Sat 12 Dec 2026, 12:33:06 PM UAE<br><sub>Sat 12 Dec 2026, 8:33:06 AM UTC</sub> | Four ring graphs with details and hover tips on the left, weekday graph, sync as its own section, audit clean-up | v1.3.49 | `3af7869` (old repo) |
 | Sat 12 Dec 2026, 10:32:55 AM UAE<br><sub>Sat 12 Dec 2026, 6:32:55 AM UTC</sub> | Whole-pixel fonts (min 9 px), same-size ring graphs at 80 %, estimate and clock swapped, token load in the right column | v1.3.40 | `30640c6` (old repo) |
-| Sat 12 Dec 2026, 9:21:03 AM UAE<br><sub>Sat 12 Dec 2026, 5:21:03 AM UTC</sub> | Small screens — radar and estimate swapped, big chats-used layout | v1.3.34 | `27c0cc4` (old repo) |
 <!-- latest-publishes:end -->
 
 ## Full backup — works without claude.ai
