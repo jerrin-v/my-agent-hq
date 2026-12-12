@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Sat 12 Dec 2026, 4:18:39 PM UAE<br><sub>Sat 12 Dec 2026, 12:18:39 PM UTC</sub> | Brighter block clock, AM after the time, 16 px bold date | v1.3.63 | [`6dca917`](https://github.com/jerrin-v/my-agent-hq/commit/6dca917f1fbf4d2daf710d6647a105fdb03944ce) |
 | Sat 12 Dec 2026, 3:35:00 PM UAE<br><sub>Sat 12 Dec 2026, 11:35:00 AM UTC</sub> | Today marker, tick funnel with 28 px values, block clock, Medium clock digits | v1.3.59 | [`b3f7a84`](https://github.com/jerrin-v/my-agent-hq/commit/b3f7a84efb5fcf8628c170c615c7a594d13afcef) |
 | Sat 12 Dec 2026, 2:51:27 PM UAE<br><sub>Sat 12 Dec 2026, 10:51:27 AM UTC</sub> | Live system graphs, weekday equalizer, chats-used funnel, 12 px Block & Node rows | v1.3.54 | [`89feba8`](https://github.com/jerrin-v/my-agent-hq/commit/89feba8441dcc90bc4d9133d6ef20e589cb34770) |
-| Sat 12 Dec 2026, 12:33:06 PM UAE<br><sub>Sat 12 Dec 2026, 8:33:06 AM UTC</sub> | Four ring graphs with details and hover tips on the left, weekday graph, sync as its own section, audit clean-up | v1.3.49 | `3af7869` (old repo) |
 <!-- latest-publishes:end -->
 
 ## Full backup — works without claude.ai
