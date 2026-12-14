@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Mon 14 Dec 2026, 3:30:10 PM UAE<br><sub>Mon 14 Dec 2026, 11:30:10 AM UTC</sub> | Usage block-meter tiles, compact Chats Used, taller clock, Agents · Status heading + 30-day graphs, desktop order on smaller screens | v1.3.71 | [`1457910`](https://github.com/jerrin-v/my-agent-hq/commit/145791055e35bce87b3728def00ef3956d533b53) |
 | Mon 14 Dec 2026, 2:28:52 PM UAE<br><sub>Mon 14 Dec 2026, 10:28:52 AM UTC</sub> | Local time tops the left column, weekday graph removed, agent counts get status tick bars; System Monitor in Top Chats style (v1.3.64) | v1.3.65 | [`83c8e8c`](https://github.com/jerrin-v/my-agent-hq/commit/83c8e8c716c4d460f7232bb5903ecf0f88f65802) |
 | Sat 12 Dec 2026, 4:18:39 PM UAE<br><sub>Sat 12 Dec 2026, 12:18:39 PM UTC</sub> | Brighter block clock, AM after the time, 16 px bold date | v1.3.63 | [`6dca917`](https://github.com/jerrin-v/my-agent-hq/commit/6dca917f1fbf4d2daf710d6647a105fdb03944ce) |
-| Sat 12 Dec 2026, 3:35:00 PM UAE<br><sub>Sat 12 Dec 2026, 11:35:00 AM UTC</sub> | Today marker, tick funnel with 28 px values, block clock, Medium clock digits | v1.3.59 | [`b3f7a84`](https://github.com/jerrin-v/my-agent-hq/commit/b3f7a84efb5fcf8628c170c615c7a594d13afcef) |
 <!-- latest-publishes:end -->
 
 ## Full backup — works without claude.ai
