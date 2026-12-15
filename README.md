@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Tue 15 Dec 2026, 11:06:22 AM UAE<br><sub>Tue 15 Dec 2026, 7:06:22 AM UTC</sub> | Tokens estimate as this-vs-before block bars; equal left stripes on clock and usage | v1.3.74 | [`b0241b5`](https://github.com/jerrin-v/my-agent-hq/commit/b0241b571c1ffb1a83659f90852ec36983fd2b04) |
 | Mon 14 Dec 2026, 4:07:29 PM UAE<br><sub>Mon 14 Dec 2026, 12:07:29 PM UTC</sub> | Block-by-block build-up for clock + usage tiles, clock blocks match usage blocks, sign-in fields stay dark with browser autofill | v1.3.73 | [`022a3ac`](https://github.com/jerrin-v/my-agent-hq/commit/022a3acbe833391c26a9107915438207a2e4f365) |
 | Mon 14 Dec 2026, 3:30:10 PM UAE<br><sub>Mon 14 Dec 2026, 11:30:10 AM UTC</sub> | Usage block-meter tiles, compact Chats Used, taller clock, Agents · Status heading + 30-day graphs, desktop order on smaller screens | v1.3.71 | [`1457910`](https://github.com/jerrin-v/my-agent-hq/commit/145791055e35bce87b3728def00ef3956d533b53) |
-| Mon 14 Dec 2026, 2:28:52 PM UAE<br><sub>Mon 14 Dec 2026, 10:28:52 AM UTC</sub> | Local time tops the left column, weekday graph removed, agent counts get status tick bars; System Monitor in Top Chats style (v1.3.64) | v1.3.65 | [`83c8e8c`](https://github.com/jerrin-v/my-agent-hq/commit/83c8e8c716c4d460f7232bb5903ecf0f88f65802) |
 <!-- latest-publishes:end -->
 
 ## Full backup — works without claude.ai
