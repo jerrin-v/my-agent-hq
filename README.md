@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Tue 15 Dec 2026, 1:27:31 PM UAE<br><sub>Tue 15 Dec 2026, 9:27:31 AM UTC</sub> | Scale up on 2K/4K screens, pinned stacking, centre split 40/60 | v1.3.76 | [`1014dba`](https://github.com/jerrin-v/my-agent-hq/commit/1014dba749ece58a102381ab82e03a7f38fa1c63) |
 | Tue 15 Dec 2026, 12:30:40 PM UAE<br><sub>Tue 15 Dec 2026, 8:30:40 AM UTC</sub> | Tokens estimate adds 365 D row, colour per window, roomier rows | v1.3.75 | [`a36737a`](https://github.com/jerrin-v/my-agent-hq/commit/a36737a597a02af972a43aeac4acb37ae5f1a7db) |
 | Tue 15 Dec 2026, 11:06:22 AM UAE<br><sub>Tue 15 Dec 2026, 7:06:22 AM UTC</sub> | Tokens estimate as this-vs-before block bars; equal left stripes on clock and usage | v1.3.74 | [`b0241b5`](https://github.com/jerrin-v/my-agent-hq/commit/b0241b571c1ffb1a83659f90852ec36983fd2b04) |
-| Mon 14 Dec 2026, 4:07:29 PM UAE<br><sub>Mon 14 Dec 2026, 12:07:29 PM UTC</sub> | Block-by-block build-up for clock + usage tiles, clock blocks match usage blocks, sign-in fields stay dark with browser autofill | v1.3.73 | [`022a3ac`](https://github.com/jerrin-v/my-agent-hq/commit/022a3acbe833391c26a9107915438207a2e4f365) |
 <!-- latest-publishes:end -->
 
 ## Full backup — works without claude.ai
