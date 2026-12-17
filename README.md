@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Thu 17 Dec 2026, 5:02:54 PM UAE<br><sub>Thu 17 Dec 2026, 1:02:54 PM UTC</sub> | 4K scale back to 1.25x on retina screens, full-sharpness canvas on big screens | v1.3.79 | [`c77eec5`](https://github.com/jerrin-v/my-agent-hq/commit/c77eec546916e193bcc617ac8302e85edfd773a5) |
 | Thu 17 Dec 2026, 4:02:07 PM UAE<br><sub>Thu 17 Dec 2026, 12:02:07 PM UTC</sub> | Next-check countdown follows the sync extension's interval | v1.3.78 | [`be597c0`](https://github.com/jerrin-v/my-agent-hq/commit/be597c0f7460a29b7456424b565862a268decf05) |
 | Tue 15 Dec 2026, 3:57:39 PM UAE<br><sub>Tue 15 Dec 2026, 11:57:39 AM UTC</sub> | Hover highlights fill only, no outline | v1.3.77 | [`c7abb2d`](https://github.com/jerrin-v/my-agent-hq/commit/c7abb2dcf4c9e27f9e2b3443b1bff83bd29f4ba2) |
-| Tue 15 Dec 2026, 1:27:31 PM UAE<br><sub>Tue 15 Dec 2026, 9:27:31 AM UTC</sub> | Scale up on 2K/4K screens, pinned stacking, centre split 40/60 | v1.3.76 | [`1014dba`](https://github.com/jerrin-v/my-agent-hq/commit/1014dba749ece58a102381ab82e03a7f38fa1c63) |
 <!-- latest-publishes:end -->
 
 ## Live data (since 17 Dec 2026)
