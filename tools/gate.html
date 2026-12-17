@@ -487,14 +487,36 @@
     throw new Error('no match'); }
   async function open(raw) { const key = await crypto.subtle.importKey('raw', raw, 'AES-GCM', false, ['decrypt']), d = ub(P.d);
     return new TextDecoder().decode(await crypto.subtle.decrypt({ name:'AES-GCM', iv:d.slice(0, 12) }, key, d.slice(12))); }
-  /* runs first inside the decrypted page: same-origin *.json requests are served from <name>.json.enc, decrypted with the same key */
-  const boot = k => "<script>(function(){var k='" + k + "',K=null,of=window.fetch.bind(window);" +
-    "function ub(s){var b=atob(s),a=new Uint8Array(b.length);for(var i=0;i<b.length;i++)a[i]=b.charCodeAt(i);return a}" +
-    "function key(){return K||(K=crypto.subtle.importKey('raw',ub(k),'AES-GCM',false,['decrypt']))}" +
-    "window.fetch=function(u,o){var s=typeof u==='string'?u:(u&&u.url)||String(u),x;try{x=new URL(s,location.href)}catch(e){return of(u,o)}" +
-    "if(x.origin!==location.origin||!/\\.json$/.test(x.pathname))return of(u,o);" +
-    "return of(x.href.split('#')[0].split('?')[0]+'.enc?_='+Date.now(),{cache:'no-store'}).then(function(r){if(!r.ok)return r;return r.arrayBuffer().then(function(b){var a=new Uint8Array(b);" +
-    "return key().then(function(K){return crypto.subtle.decrypt({name:'AES-GCM',iv:a.slice(0,12)},K,a.slice(12))}).then(function(p){return new Response(p,{status:200,headers:{'Content-Type':'application/json'}})})})})};})();<\/script>";
+  /* runs first inside the decrypted page: same-origin *.json requests are served from <name>.json.enc, decrypted with the same key.
+     Live data (since 17 Dec 2026): roster.json comes from the Firestore doc the Chrome extension writes (payload f), opened with the
+     snapshot key (payload q, wrapped with the same key); if that fails, roster.json.enc as before. */
+  function hqShim(k, q, f) {
+    var of = window.fetch.bind(window), K = null, S = null, te = new TextEncoder(), sub = crypto.subtle;
+    function ub(s) { var b = atob(s), a = new Uint8Array(b.length); for (var i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a; }
+    function key() { return K || (K = sub.importKey('raw', ub(k), 'AES-GCM', false, ['decrypt'])); }
+    function gcm(K, a) { return sub.decrypt({ name: 'AES-GCM', iv: a.slice(0, 12) }, K, a.slice(12)); }
+    function json(p) { return new Response(p, { status: 200, headers: { 'Content-Type': 'application/json' } }); }
+    function snapKey() { return S || (S = key().then(function (K) { return gcm(K, ub(q)); }).then(function (j) {
+      return sub.importKey('jwk', JSON.parse(new TextDecoder().decode(j)), { name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']); })); }
+    function fromEnc(base) { return of(base + '.enc?_=' + Date.now(), { cache: 'no-store' }).then(function (r) { if (!r.ok) return r;
+      return r.arrayBuffer().then(function (b) { return key().then(function (K) { return gcm(K, new Uint8Array(b)); }).then(json); }); }); }
+    function fromLive() { return of(f, { cache: 'no-store' }).then(function (r) { if (!r.ok) throw new Error('live ' + r.status); return r.json(); }).then(function (doc) {
+      var F = doc.fields || {}, e = ub(F.e.stringValue), d = ub(F.d.stringValue);
+      return Promise.all([snapKey(), sub.importKey('raw', e, { name: 'ECDH', namedCurve: 'P-256' }, false, [])])
+        .then(function (x) { return sub.deriveBits({ name: 'ECDH', public: x[1] }, x[0], 256); })
+        .then(function (bits) { return sub.importKey('raw', bits, 'HKDF', false, ['deriveKey']); })
+        .then(function (h) { return sub.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: e, info: te.encode('agent-hq snapshot v1') }, h, { name: 'AES-GCM', length: 256 }, false, ['decrypt']); })
+        .then(function (A) { return gcm(A, d); })
+        .then(function (p) { return F.z && F.z.booleanValue ? new Response(new Blob([p]).stream().pipeThrough(new DecompressionStream('gzip'))).arrayBuffer() : p; })
+        .then(json); }); }
+    window.fetch = function (u, o) { var s = typeof u === 'string' ? u : (u && u.url) || String(u), x;
+      try { x = new URL(s, location.href); } catch (e) { return of(u, o); }
+      if (x.origin !== location.origin || !/\.json$/.test(x.pathname)) return of(u, o);
+      var base = x.href.split('#')[0].split('?')[0];
+      if (q && f && /\/roster\.json$/.test(x.pathname)) return fromLive().catch(function (e) { console.warn('Agent HQ: live data unavailable, using the published copy', e); return fromEnc(base); });
+      return fromEnc(base); };
+  }
+  const boot = k => '<script>(' + hqShim.toString() + ')(' + [k, P.q || '', P.f || ''].map(v => JSON.stringify(v)).join(',') + ');<\/script>';
   function show(html, k) { const m = /<head[^>]*>/i.exec(html), b = boot(k);
     html = m ? html.slice(0, m.index + m[0].length) + b + html.slice(m.index + m[0].length) : b + html;
     document.open(); document.write(html); document.close(); }

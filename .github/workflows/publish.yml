@@ -2,7 +2,8 @@
 #
 # The repo holds only the encrypted backup (backup/*.age). This workflow:
 #   1. unlocks it with the SITE_BACKUP_KEY secret,
-#   2. encrypts the page and its data for the sign-ins in the SITE_USERS secret (tools/encrypt-site.mjs),
+#   2. encrypts the page and its data for the sign-ins in the SITE_USERS secret (tools/encrypt-site.mjs), and adds the
+#      live-data reader: the page reads the snapshot the Chrome extension writes to Firestore (tools/live.json),
 #   3. publishes the result to GitHub Pages.
 # Both secrets live in Settings → Secrets and variables → Actions. Neither is ever printed.
 # Runs on every push of a new backup, and by hand from Actions → Publish site → Run workflow
@@ -70,6 +71,7 @@ jobs:
         env:
           SITE_USERS: ${{ secrets.SITE_USERS }}
           SITE_PASSWORD: ${{ secrets.SITE_PASSWORD }}
+          SITE_BACKUP_KEY: ${{ secrets.SITE_BACKUP_KEY }}   # only to derive the live-data snapshot key (tools/live.json)
         run: node tools/encrypt-site.mjs "$RUNNER_TEMP/site" _site && rm -rf "$RUNNER_TEMP/site"
 
       - uses: actions/configure-pages@v5

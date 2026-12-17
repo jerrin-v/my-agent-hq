@@ -1,0 +1,6 @@
+{
+  "note": "Live data (Firestore). Public values, not secrets. The Chrome extension writes the encrypted snapshot to this doc; the site reads it. See tools/encrypt-site.mjs.",
+  "projectId": "agent-hq-f0082",
+  "apiKey": "AIzaSyAlxHCrNBb4C2DaB78ylqZhfzX3lVRr9MI",
+  "doc": "snapshots/roster"
+}
