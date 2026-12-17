@@ -25,8 +25,8 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 
 The last stable version before live data is kept, untouched, in git:
 
-- Tag **`stable-2026-12-16-v1.3.77`** and branch **`stable/before-live-data`** → commit [`0966a6d`](https://github.com/jerrin-v/my-agent-hq/commit/0966a6d) (My Agent HQ v1.3.77, snapshot of 16 Dec 2026 12:24 UTC, data from the hourly sync, before Firestore).
-- To go back: revert the live-data commits on `main`, or reset `main` to that tag and push. The **Publish site** workflow then republishes it. (Or ask Claude in the My Agent HQ project to restore it.)
+- Branch **[`stable/before-live-data`](https://github.com/jerrin-v/my-agent-hq/tree/stable/before-live-data)** → commit [`0966a6d`](https://github.com/jerrin-v/my-agent-hq/commit/0966a6d) (My Agent HQ v1.3.77, snapshot of 16 Dec 2026 12:24 UTC, data from the hourly sync, before Firestore).
+- To go back: revert the live-data commits on `main`, or reset `main` to that branch's commit and push. The **Publish site** workflow then republishes it. (Or ask Claude in the My Agent HQ project to restore it.)
 
 ## Full backup — works without claude.ai
 
