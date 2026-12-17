@@ -2,7 +2,7 @@
 """Adds the publish that just went live to the "Latest publishes" table in README.md.
 
 Run by the Publish site workflow after a successful deploy. Only release pushes are listed (commits
-named "My Agent HQ vX.Y.Z: ...", made when Jerrin says "Push"); the hourly chat-sync snapshots and other
+named "My Agent HQ vX.Y.Z: ...", made when Jerrin says "Push"); fallback snapshot refreshes (pack.sh roster) and other
 repo commits are left out. Keeps the newest 3 rows; a commit that is already listed (a re-run) is not
 added twice. Times are the push (commit) time, shown in
 UAE time and UTC.
@@ -29,7 +29,7 @@ def build_line(key):
     return ''
 
 m = re.match(r'^My Agent HQ (v\d+(?:\.\d+)+):\s*(.*)', subject)
-if not m: print('Not a release push, not listed:', subject); sys.exit(0)  # chat-sync snapshots etc.
+if not m: print('Not a release push, not listed:', subject); sys.exit(0)  # snapshot refreshes etc.
 version, change = m.group(1), (m.group(2) or 'release')
 change = change[:1].upper() + change[1:]
 change = change.replace('|', '\\|')

@@ -4,7 +4,8 @@
 # open the files again. Pushing a new backup starts the "Publish site" workflow.
 #
 #   sh tools/pack.sh app [page.html]          the page as published to claude.ai (default src/claude-hq.html)
-#   sh tools/pack.sh roster [roster.json]     the floor snapshot {rooms, agents, meta} (default roster.plain.json)
+#   sh tools/pack.sh roster [roster.json]     the floor snapshot {rooms, agents, meta} (default roster.plain.json); since 17 Dec 2026
+#                                             only the fallback copy (live data comes from Firestore), refresh it by hand when wanted
 #   sh tools/pack.sh legacy [page.html]       the old v1.0.2 page (default src/claude-hq-v1.0.2.html)
 set -e
 cd "$(dirname "$0")/.."

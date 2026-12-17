@@ -4,7 +4,7 @@ Website: **https://jerrin-v.github.io/my-agent-hq/** — a password-protected co
 
 ## Latest publishes
 
-The last 3 releases that went live, newest first. Updated by the **Publish site** workflow after each successful release; the hourly chat-sync snapshots are not listed.
+The last 3 releases that went live, newest first. Updated by the **Publish site** workflow after each successful release. Data updates come from the Agent HQ Sync extension through Firestore and make no commits.
 
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
