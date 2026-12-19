@@ -1,4 +1,4 @@
-app: My Agent HQ v1.3.81 · packed 2026-12-18T06:54:04Z
+app: My Agent HQ v1.3.82 · packed 2026-12-19T05:44:32Z
 hud: My Agent HQ v1.2.32 (last version with the HUD Block + Node views and the Grid view) · packed 2026-11-21T19:47:16Z
 legacy: My Agent HQ v1.0.2 (Oblivion) · packed 2026-11-06T05:39:50Z
 roster: snapshot of 2026-12-16T12:24:57.949Z · packed 2026-12-16T12:25:21Z
