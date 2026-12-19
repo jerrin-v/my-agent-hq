@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Sat 19 Dec 2026, 9:52:08 AM UAE<br><sub>Sat 19 Dec 2026, 5:52:08 AM UTC</sub> | Chats Used and System Monitor always pinned to the bottom line in the column layout | v1.3.83 | [`504ad0b`](https://github.com/jerrin-v/my-agent-hq/commit/504ad0b36623c99a39e252b3817247af86706855) |
 | Sat 19 Dec 2026, 9:44:32 AM UAE<br><sub>Sat 19 Dec 2026, 5:44:32 AM UTC</sub> | Chats Used and System Monitor pinned to the bottom in the column layout | v1.3.82 | [`091a6bb`](https://github.com/jerrin-v/my-agent-hq/commit/091a6bb9087fa97987817182f58ec53d110df385) |
 | Fri 18 Dec 2026, 10:54:04 AM UAE<br><sub>Fri 18 Dec 2026, 6:54:04 AM UTC</sub> | Hide blocks/chats for presenting (HUD + Block & Node), Block & Node scaling and small-window fixes | v1.3.81 | [`c981aff`](https://github.com/jerrin-v/my-agent-hq/commit/c981affe14a8b9e894bd36ad19e047f7b58d6472) |
-| Thu 17 Dec 2026, 5:02:54 PM UAE<br><sub>Thu 17 Dec 2026, 1:02:54 PM UTC</sub> | 4K scale back to 1.25x on retina screens, full-sharpness canvas on big screens | v1.3.79 | [`c77eec5`](https://github.com/jerrin-v/my-agent-hq/commit/c77eec546916e193bcc617ac8302e85edfd773a5) |
 <!-- latest-publishes:end -->
 
 ## Live data (since 17 Dec 2026)
