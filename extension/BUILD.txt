@@ -1,14 +1,14 @@
 X Agents Sync (browser extension) - sealed build
-Version: 1.0.22
-Packed: 2026-12-25 08:57 UTC
+Version: 1.0.23
+Packed: 2026-12-25 18:24 UTC
 Sealed file: x-agents-sync.zip.age (age, to the public key in keys/backup-recipient.txt)
 Unseal on your own Mac: age -d -i <your key file> x-agents-sync.zip.age > x-agents-sync.zip
 
 SHA-256 of each file inside (to check a Mac folder matches this build):
-6cb617e45fab96d454eadb44ef096d78b02a0277c0c74b82f60f9f54e2fdd34c  X-Agents-Sync-Guide.pdf
-a9ba0be21523aca73f0db23ba31ffdc5ab068387fcd33316322c628d313d9941  background.js
+fa928c2e54c9c994ecc00d4fc6bb6b27aafba620537551de48ff7c0984bc9b23  X-Agents-Sync-Guide.pdf
+eab8a905f706fa9ee613e9f39c1f2a9a8f4374523e4527cbb560af09079df7b0  background.js
 2615cd6b0c5aaf371090bdab5e984e9471217095acd9e4e2a42547fa62c5ec33  bg.js
-09f04ac51c89bed2358acf4882db87f0ecfcaf5da3850590735be4eeb34ee19a  claude.js
+ed2979ce96ca21deea7974aad0290a828477811e3d6f74742f62cd6dedd81df1  claude.js
 c4b0afea87fa99834d7887806c1018cad597a732d0f3395d25cb332fdf959fa3  config.js
 8f8b9684dad0eb93fba79abac4dfdfd710f34cff1e7db8c27ee528bfda668b8e  crypto.js
 c0914537098fa603e64c5a549f8fc698bae6d0b2f07f557b037a7810d4b038cf  firebase.js
@@ -16,8 +16,8 @@ c0914537098fa603e64c5a549f8fc698bae6d0b2f07f557b037a7810d4b038cf  firebase.js
 1b827963f21bf89cdda310a43c24f3e4215a807de839c77696969c2ae745163b  icons/icon16.png
 e5a16394d895ab77d39304bf4b3047e73cef03d59092e1ad6a6f82c052568f11  icons/icon32.png
 ea6ea3926bd70fb156c93708de2bf7e75cc0f3d5b0cf9f9d29ac3cccecab8cee  icons/icon48.png
-b1641fe8ceec59f44cf5551ba0e5b3b6ca4a43eff2da43e00cbbb0ab3f735e4f  manifest.json
-aba2b3b0eb8c50aa43c512d36219bbebd42bea78fd3570dfe1aa5ede1f182d4a  options.html
-efcaf804c355fa72f1aa132104fedf138872c61b2f5851b687d0b906797b2c17  options.js
-b8883fe7499fe15c0df8fa0447dd8445d852ebaef16538b518876aea6eb74e5c  pinned.js
+60055b21de499054ac0d7cd1d3a2a433c77fc959e2376f721f391d4a646dc78a  manifest.json
+42cf2efb64c6138d7b66d9290df143d98f8f5bc936bc3ab0ce3924b9ce90469e  options.html
+ae3f2298f9ffce272ee86d4c2813ac40c88a0f1b4df36d70e5647044557084e0  options.js
+14eff6b5f44e6ee7003d37b8ef3dfc4f3bbdfe0932ed7f34ad13b57d06ef61a5  pinned.js
 89bc5e946937410b01757622fdee6734f8940c402cd1d44d913967773e2650f8  seed.json

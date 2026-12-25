@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Fri 25 Dec 2026, 10:24:01 PM UAE<br><sub>Fri 25 Dec 2026, 6:24:01 PM UTC</sub> | Days start at local midnight; running agents show -- when a working chat could not be seen | v1.4.7 | [`73bd88c`](https://github.com/jerrin-v/x-agents/commit/73bd88c0915db46f18bf544c888ed25c7c258c9c) |
+| Fri 25 Dec 2026, 8:18:22 PM UAE<br><sub>Fri 25 Dec 2026, 4:18:22 PM UTC</sub> | LIVE DATA rows open their details, with a hover highlight; Block & Node text sized right on 2K and 4K | v1.4.6 | [`4a291c9`](https://github.com/jerrin-v/x-agents/commit/4a291c9b660e1ab55a0433484762948c236c0dbe) |
 | Fri 25 Dec 2026, 12:56:22 PM UAE<br><sub>Fri 25 Dec 2026, 8:56:22 AM UTC</sub> | The sync button spins whenever the extension is syncing, on its timer or by hand | v1.4.4 | [`a8ef84b`](https://github.com/jerrin-v/x-agents/commit/a8ef84b3d0e9377b945879765c01912bb5a6ed80) |
-| Fri 25 Dec 2026, 12:29:44 PM UAE<br><sub>Fri 25 Dec 2026, 8:29:44 AM UTC</sub> | Last old names removed, also on the old v1.0.2 page | v1.4.3 | [`31515fb`](https://github.com/jerrin-v/x-agents/commit/31515fb8679e2bd749784d0122945ba127c1a2cd) |
-| Fri 25 Dec 2026, 11:36:19 AM UAE<br><sub>Fri 25 Dec 2026, 7:36:19 AM UTC</sub> | New name, X Agents, across the site and the sign-in page | v1.4.2 | [`298e275`](https://github.com/jerrin-v/x-agents/commit/298e275ed4011f5269342ec5ff5507ccbb8ea17c) |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates
@@ -21,9 +21,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- extension-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Fri 25 Dec 2026, 12:57:09 PM UAE<br><sub>Fri 25 Dec 2026, 8:57:09 AM UTC</sub> | Tells the site when a sync starts, and saves after every sync | v1.0.22 | [`2d5566d`](https://github.com/jerrin-v/x-agents/commit/2d5566d3c5e9eb17d21a9d548a25705903d63894) |
 | Fri 25 Dec 2026, 12:30:43 PM UAE<br><sub>Fri 25 Dec 2026, 8:30:43 AM UTC</sub> | Guide updated, old folder names removed | v1.0.21 | [`a6ef9a4`](https://github.com/jerrin-v/x-agents/commit/a6ef9a46b366b7d322bb848861fc735b8f65b9fe) |
 | Fri 25 Dec 2026, 12:00:39 PM UAE<br><sub>Fri 25 Dec 2026, 8:00:39 AM UTC</sub> | Reads the site at its new address, x-agents; guide updated | v1.0.20 | [`ea37e86`](https://github.com/jerrin-v/x-agents/commit/ea37e860dde311e22194715471215c342760ba07) |
-| Fri 25 Dec 2026, 11:37:11 AM UAE<br><sub>Fri 25 Dec 2026, 7:37:11 AM UTC</sub> | New name, X Agents Sync | v1.0.18 | [`92bc97a`](https://github.com/jerrin-v/x-agents/commit/92bc97ab06dea147014be05e2730076355ac8332) |
 <!-- extension-updates:end -->
 
 - `extension/x-agents-sync.zip.age`: the whole extension (code, `seed.json`, icons, user guide PDF), sealed with the same public key as the site's backup (`keys/backup-recipient.txt`). It opens only with my key.
