@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
-| Sat 26 Dec 2026, 10:45:10 AM UAE<br><sub>Sat 26 Dec 2026, 6:45:10 AM UTC</sub> | The site's icon is now real files, so browsers can keep it for bookmarks | v1.4.11 | [`87daecc`](https://github.com/jerrin-v/x-agents/commit/87daeccc20a4296ae2319014ddf174f1a3df33c6) |
-| Sat 26 Dec 2026, 10:12:20 AM UAE<br><sub>Sat 26 Dec 2026, 6:12:20 AM UTC</sub> | The status dials in Block & Node sit closer together in their own cut panel; the floor frame steps round it | v1.4.10 | [`2e84ea2`](https://github.com/jerrin-v/x-agents/commit/2e84ea27eeb3c940b6e1fc99930b06879644f148) |
-| Sat 26 Dec 2026, 9:47:23 AM UAE<br><sub>Sat 26 Dec 2026, 5:47:23 AM UTC</sub> | The agents box in Block & Node rotates Running, Today, 7 days, Total, with a hover card | v1.4.9 | [`264ca6b`](https://github.com/jerrin-v/x-agents/commit/264ca6be420ca62f98a5db1c442dc958a00bd946) |
+| Sat 26 Dec 2026, 10:48:22 AM UAE<br><sub>Sat 26 Dec 2026, 6:48:22 AM UTC</sub> | The site's icon matches X Vault (dark rounded tile, yellow X) | v1.4.12 | [`47d08d1`](https://github.com/jerrin-v/x-agents/commit/47d08d1971cbf7b2c83fb6e440b5ea3970d01a3c) |
+| Sat 26 Dec 2026, 10:45:10 AM UAE<br><sub>Sat 26 Dec 2026, 6:45:10 AM UTC</sub> | The site's icon is now real files, so browsers can keep it for bookmarks | v1.4.11 | [`4349774`](https://github.com/jerrin-v/x-agents/commit/4349774287e467460a563506b826395998552ab4) |
+| Sat 26 Dec 2026, 10:12:20 AM UAE<br><sub>Sat 26 Dec 2026, 6:12:20 AM UTC</sub> | The status dials in Block & Node sit closer together in their own cut panel; the floor frame steps round it | v1.4.10 | [`2aa6fbb`](https://github.com/jerrin-v/x-agents/commit/2aa6fbb29aa89e8a93388b91832b5a36cf5825be) |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates
@@ -21,9 +21,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- extension-updates:start -->
 | Updated | Change | Version | Commit |
 | --- | --- | --- | --- |
-| Fri 25 Dec 2026, 10:24:38 PM UAE<br><sub>Fri 25 Dec 2026, 6:24:38 PM UTC</sub> | Counts running agents in working chats (switch), days start at local midnight | v1.0.23 | [`e2b8a12`](https://github.com/jerrin-v/x-agents/commit/e2b8a126adc6488fa397583794d4a51ba6bc5bff) |
-| Fri 25 Dec 2026, 12:57:09 PM UAE<br><sub>Fri 25 Dec 2026, 8:57:09 AM UTC</sub> | Tells the site when a sync starts, and saves after every sync | v1.0.22 | [`2d5566d`](https://github.com/jerrin-v/x-agents/commit/2d5566d3c5e9eb17d21a9d548a25705903d63894) |
-| Fri 25 Dec 2026, 12:30:43 PM UAE<br><sub>Fri 25 Dec 2026, 8:30:43 AM UTC</sub> | Guide updated, old folder names removed | v1.0.21 | [`a6ef9a4`](https://github.com/jerrin-v/x-agents/commit/a6ef9a46b366b7d322bb848861fc735b8f65b9fe) |
+| Fri 25 Dec 2026, 10:24:38 PM UAE<br><sub>Fri 25 Dec 2026, 6:24:38 PM UTC</sub> | Counts running agents in working chats (switch), days start at local midnight | v1.0.23 | [`506d09c`](https://github.com/jerrin-v/x-agents/commit/506d09c72fa56d977deb14f6ec4957ed508731ab) |
+| Fri 25 Dec 2026, 12:57:09 PM UAE<br><sub>Fri 25 Dec 2026, 8:57:09 AM UTC</sub> | Tells the site when a sync starts, and saves after every sync | v1.0.22 | [`b0fbdb3`](https://github.com/jerrin-v/x-agents/commit/b0fbdb32bb3b1a707a142dcd6a604ee203586b22) |
+| Fri 25 Dec 2026, 12:30:43 PM UAE<br><sub>Fri 25 Dec 2026, 8:30:43 AM UTC</sub> | Guide updated, old folder names removed | v1.0.21 | [`78b1fcd`](https://github.com/jerrin-v/x-agents/commit/78b1fcdd42a02d3664f884328ee7df8df1d63bcf) |
 <!-- extension-updates:end -->
 
 - `extension/x-agents-sync.zip.age`: the whole extension (code, `seed.json`, icons, user guide PDF), sealed with the same public key as the site's backup (`keys/backup-recipient.txt`). It opens only with my key.
@@ -39,10 +39,7 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 
 ## Stable restore point
 
-The last stable version before live data is kept, untouched, in git:
-
-- Branch **[`stable/before-live-data`](https://github.com/jerrin-v/x-agents/tree/stable/before-live-data)** → commit [`0966a6d`](https://github.com/jerrin-v/x-agents/commit/0966a6d) (v1.3.77, snapshot of 16 Dec 2026 12:24 UTC, data from the hourly sync, before Firestore).
-- To go back: revert the live-data commits on `main`, or reset `main` to that branch's commit and push. The **Publish site** workflow then republishes it. (Or ask Claude in the X Agents project to restore it.)
+The last stable version before live data (v1.3.77, commit `0966a6d`, snapshot of 16 Dec 2026 12:24 UTC, data from the hourly sync, before Firestore) is in the owner's offline full-history backup of 26 Dec 2026 (`x-agents-full-history.bundle`, branch `stable/before-live-data`). To go back, ask Claude in the X Agents project to restore it from that file.
 
 ## Full backup — works without claude.ai
 
