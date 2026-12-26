@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Sat 26 Dec 2026, 10:45:10 AM UAE<br><sub>Sat 26 Dec 2026, 6:45:10 AM UTC</sub> | The site's icon is now real files, so browsers can keep it for bookmarks | v1.4.11 | [`87daecc`](https://github.com/jerrin-v/x-agents/commit/87daeccc20a4296ae2319014ddf174f1a3df33c6) |
 | Sat 26 Dec 2026, 10:12:20 AM UAE<br><sub>Sat 26 Dec 2026, 6:12:20 AM UTC</sub> | The status dials in Block & Node sit closer together in their own cut panel; the floor frame steps round it | v1.4.10 | [`2e84ea2`](https://github.com/jerrin-v/x-agents/commit/2e84ea27eeb3c940b6e1fc99930b06879644f148) |
 | Sat 26 Dec 2026, 9:47:23 AM UAE<br><sub>Sat 26 Dec 2026, 5:47:23 AM UTC</sub> | The agents box in Block & Node rotates Running, Today, 7 days, Total, with a hover card | v1.4.9 | [`264ca6b`](https://github.com/jerrin-v/x-agents/commit/264ca6be420ca62f98a5db1c442dc958a00bd946) |
-| Sat 26 Dec 2026, 12:08:16 AM UAE<br><sub>Fri 25 Dec 2026, 8:08:16 PM UTC</sub> | DAILY ACTIVITY, WEEKLY PACE, chat names and 14-day charts from 2K up; denser token signal; hover and click on the new graphs | v1.4.8 | [`5d5ea9d`](https://github.com/jerrin-v/x-agents/commit/5d5ea9dbc2bf7bede73f13d20a4a2aed3eb86ce3) |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates

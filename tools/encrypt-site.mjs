@@ -79,7 +79,7 @@ rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true 
 const pages = [['claude-hq.html', 'index.html', null], ['claude-hq-v1.0.2.html', 'versions/v1.0.2-oblivion.html', 'v1.0.2']];
 // Icons are real files (tools/icons), so browsers can keep them for bookmarks; the pages carry one inside the page for claude.ai.
 const ICON = /<link rel="icon" href="data:[^"]*">/;
-const icons = up => `<link rel="icon" type="image/png" sizes="32x32" href="${up}icon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="${up}icon-192.png">\n<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">`;
+const icons = up => `<link rel="icon" type="image/svg+xml" href="${up}icon.svg">\n<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">`;
 if (!ICON.test(gate)) { console.error('tools/gate.html has no icon link.'); process.exit(1); }
 cpSync(new URL('./icons/', import.meta.url), out, { recursive: true });
 let n = 0, version = '';
