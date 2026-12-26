@@ -9,9 +9,9 @@ The last 3 releases that went live, newest first. Updated by the **Publish site*
 <!-- latest-publishes:start -->
 | Pushed | Change | Version | Commit |
 | --- | --- | --- | --- |
+| Sat 26 Dec 2026, 10:12:20 AM UAE<br><sub>Sat 26 Dec 2026, 6:12:20 AM UTC</sub> | The status dials in Block & Node sit closer together in their own cut panel; the floor frame steps round it | v1.4.10 | [`2e84ea2`](https://github.com/jerrin-v/x-agents/commit/2e84ea27eeb3c940b6e1fc99930b06879644f148) |
 | Sat 26 Dec 2026, 9:47:23 AM UAE<br><sub>Sat 26 Dec 2026, 5:47:23 AM UTC</sub> | The agents box in Block & Node rotates Running, Today, 7 days, Total, with a hover card | v1.4.9 | [`264ca6b`](https://github.com/jerrin-v/x-agents/commit/264ca6be420ca62f98a5db1c442dc958a00bd946) |
 | Sat 26 Dec 2026, 12:08:16 AM UAE<br><sub>Fri 25 Dec 2026, 8:08:16 PM UTC</sub> | DAILY ACTIVITY, WEEKLY PACE, chat names and 14-day charts from 2K up; denser token signal; hover and click on the new graphs | v1.4.8 | [`5d5ea9d`](https://github.com/jerrin-v/x-agents/commit/5d5ea9dbc2bf7bede73f13d20a4a2aed3eb86ce3) |
-| Fri 25 Dec 2026, 10:24:01 PM UAE<br><sub>Fri 25 Dec 2026, 6:24:01 PM UTC</sub> | Days start at local midnight; running agents show -- when a working chat could not be seen | v1.4.7 | [`73bd88c`](https://github.com/jerrin-v/x-agents/commit/73bd88c0915db46f18bf544c888ed25c7c258c9c) |
 <!-- latest-publishes:end -->
 
 ## Extension: latest updates

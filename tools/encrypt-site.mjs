@@ -18,7 +18,7 @@
 // as snapshot-key.json for the extension. Without SITE_BACKUP_KEY the site is built as before, without live data.
 // Secrets are read from the environment only and are never printed or written to disk.
 import { createCipheriv, createECDH, createHash, hkdfSync, pbkdf2Sync, randomBytes } from 'node:crypto';
-import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
 const [src, out] = process.argv.slice(2);
@@ -77,17 +77,22 @@ const wrap = fragment => ['<!doctype html>', '<html lang="en">', '<head>', '<met
 
 rmSync(out, { recursive: true, force: true }); mkdirSync(out, { recursive: true });
 const pages = [['claude-hq.html', 'index.html', null], ['claude-hq-v1.0.2.html', 'versions/v1.0.2-oblivion.html', 'v1.0.2']];
+// Icons are real files (tools/icons), so browsers can keep them for bookmarks; the pages carry one inside the page for claude.ai.
+const ICON = /<link rel="icon" href="data:[^"]*">/;
+const icons = up => `<link rel="icon" type="image/png" sizes="32x32" href="${up}icon-32.png">\n<link rel="icon" type="image/png" sizes="192x192" href="${up}icon-192.png">\n<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">`;
+if (!ICON.test(gate)) { console.error('tools/gate.html has no icon link.'); process.exit(1); }
+cpSync(new URL('./icons/', import.meta.url), out, { recursive: true });
 let n = 0, version = '';
 for (const [from, to, fixedVer] of pages) {
   if (!existsSync(join(src, from))) continue;
-  const fragment = readFileSync(join(src, from), 'utf8');
+  const up = '../'.repeat(to.split('/').length - 1), fragment = readFileSync(join(src, from), 'utf8').replace(ICON, icons(up));
   const ver = fixedVer || (fragment.match(/<span class="ver">(v[\d.]+)<\/span>/) || [])[1] || '';
   if (!fixedVer) version = ver;
   const payload = { s: salt.toString('base64'), i: ITER, d: enc(Buffer.from(wrap(fragment))).toString('base64'), m: userMode ? 'user' : codeMode ? 'code' : 'password', ...(slots ? { k: slots } : {}), v: ver, t: built,
     ...(live && !fixedVer ? { q: enc(Buffer.from(JSON.stringify(live.jwk))).toString('base64'),
       f: `https://firestore.googleapis.com/v1/projects/${live.cfg.projectId}/databases/(default)/documents/${live.cfg.doc}?key=${live.cfg.apiKey}` } : {}) };
   mkdirSync(dirname(join(out, to)), { recursive: true });
-  writeFileSync(join(out, to), gate.replace('/*PAYLOAD*/', () => JSON.stringify(payload).replace(/</g, '\\u003c')));
+  writeFileSync(join(out, to), gate.replace(ICON, icons(up)).replace('/*PAYLOAD*/', () => JSON.stringify(payload).replace(/</g, '\\u003c')));
   n++;
 }
 writeFileSync(join(out, 'roster.json.enc'), enc(readFileSync(join(src, 'roster.json'))));

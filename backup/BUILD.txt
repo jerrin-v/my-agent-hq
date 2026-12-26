@@ -1,4 +1,4 @@
-app: X Agents v1.4.10 · packed 2026-12-26T06:12:19Z
+app: X Agents v1.4.11 · packed 2026-12-26T06:45:09Z
 hud: X Agents v1.2.32 (last version with the HUD Block + Node views and the Grid view) · packed 2026-11-21T19:47:16Z
 legacy: X Agents v1.0.2 (Oblivion) · packed 2026-12-25T08:29:44Z
 roster: snapshot of 2026-12-16T12:24:57.949Z · packed 2026-12-16T12:25:21Z
